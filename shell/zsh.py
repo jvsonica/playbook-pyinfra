@@ -2,6 +2,7 @@ from pathlib import Path
 
 from pyinfra import host
 from pyinfra.facts.files import Directory
+from pyinfra.facts.server import User
 from pyinfra.operations import apt, git, server
 
 home = str(Path.home())
@@ -34,4 +35,9 @@ git.repo(
     dest=f"{home}/.oh-my-zsh/custom/plugins/zsh-fzf-history-search",
 )
 
-server.shell(commands=[f"chsh -s /bin/zsh {user}"], _sudo=True)
+# Only change shell if not already zsh
+user_info = host.get_fact(User, user=user)
+current_shell = user_info.get("shell") if user_info else None
+
+if current_shell != "/bin/zsh":
+    server.shell(commands=[f"chsh -s /bin/zsh {user}"], _sudo=True)

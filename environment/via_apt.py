@@ -17,7 +17,8 @@ apt.packages(
         "unzip",
         "htop",
         "sshfs",
-        "pavucontrol"
+        "pavucontrol",
+        "picom",  # x11 compositor, used for window transparency
     ],
     present=True,
     update=True,
