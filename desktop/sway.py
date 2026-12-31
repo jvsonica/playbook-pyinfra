@@ -6,16 +6,17 @@ apt.packages(
         "sway",
         "swaybg",  # wallpaper, replaces feh
         "swayidle",  # idle and before-sleep hooks, replaces xss-lock
-        "swaylock",  # replaces i3lock
+        "swaylock",  # PAM config and fallback for swaylock_effects.py
         "waybar",  # replaces polybar
         "wl-clipboard",
         "cliphist",  # clipboard history, replaces greenclip
-        "grim",  # screenshots, replaces flameshot
+        "grim",  # screenshots from the command line
         "slurp",  # screen region selection
         "jq",  # used by the sway scripts in dotfiles
         "dex",  # xdg autostart
         "playerctl",
-        "python3-gi",  # waybar popups
+        "python3-gi",  # waybar popups, flameshot copy
+        "python3-dbus",  # needed for copy script with flameshot outputs
         "gir1.2-gtk-3.0",
         "xdg-desktop-portal-wlr",  # screen sharing
     ],
