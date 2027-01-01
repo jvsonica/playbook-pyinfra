@@ -1,18 +1,12 @@
-from pyinfra.operations import apt
+from aptinstall import apt_install
 
-apt.packages(
+# Used by both i3 and sway
+apt_install(
     packages=[
-        "i3",
-        "feh",
         "dunst",
-        "polybar",
-        "dmenu",
-        "imagemagick",
         "fontconfig",
-        "gsimplecal"
+        "gsimplecal",
+        "dex",  # xdg autostart
+        "playerctl",
     ],
-    present=True,
-    update=True,
-    cache_time=3600,
-    _sudo=True,
 )

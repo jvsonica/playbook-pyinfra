@@ -17,8 +17,11 @@ uv pip install pyinfra
 ## Run
 
 ```bash
-uv run pyinfra inventory.py workstation.py
+uv run pyinfra inventory.py workstation.py --data wm=sway  # or wm=i3
 ```
+
+`wm` picks the window manager. Only its own dependencies (`desktop/i3` or `desktop/sway`) are
+installed, plus the shared ones in `desktop/`. Add `--dry` to preview the changes.
 
 To run a different playbook, replace `workstation.py` with the file you want.
 

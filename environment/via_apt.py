@@ -1,6 +1,6 @@
-from pyinfra.operations import apt
+from aptinstall import apt_install
 
-apt.packages(
+apt_install(
     packages=[
         "build-essential",
         "curl",
@@ -18,10 +18,5 @@ apt.packages(
         "htop",
         "sshfs",
         "pavucontrol",
-        "picom",  # x11 compositor, used for window transparency
     ],
-    present=True,
-    update=True,
-    cache_time=3600,
-    _sudo=True,
 )
